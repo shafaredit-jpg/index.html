@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apki Apni Garage – QR Code</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:#0b1f4b}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1f4b;color:#fff;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+main{max-width:480px;margin:auto;padding:16px}
+h1{font-size:22px;color:#f2b705;margin:8px 0}
+img{width:100%;max-width:420px;border-radius:12px;background:#fff}
+.tip{background:#13306e;border-radius:12px;padding:12px;margin-top:14px;font-size:16px}
+#err{color:#ffd0cc;display:none}
+canvas{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Your QR code is ready</h1>
+<img id="out" alt="QR code for Apki Apni Garage" hidden>
+<p id="err">Could not create the QR code. Please reopen this page.</p>
+<div class="tip">📱 <b>To save:</b> press and hold the picture, then choose <b>Download image</b> (or take a screenshot). Print it or share it on WhatsApp.</div>
+<canvas id="c" width="800" height="1050"></canvas>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const URL_='https://wa.me/919330754659?text='+encodeURIComponent('Hello! I want to book your garage service. Please contact me.');
+try{
+  const qr=qrcode(0,'M');qr.addData(URL_);qr.make();
+  const n=qr.getModuleCount(),c=document.getElementById('c'),x=c.getContext('2d');
+  x.fillStyle='#0b1f4b';x.fillRect(0,0,800,1050);
+  x.fillStyle='#f2b705';x.fillRect(0,0,800,18);x.fillRect(0,1032,800,18);
+  x.textAlign='center';
+  x.fillStyle='#f2b705';x.font='bold 58px system-ui,sans-serif';x.fillText('Apki Apni Garage',400,110);
+  x.fillStyle='#fff';x.font='28px system-ui,sans-serif';x.fillText('Your Trusted Car Repair & Service Centre',400,160);
+  x.fillStyle='#fff';x.fillRect(100,200,600,600);
+  const m=Math.floor(520/n),s=m*n,o=100+(600-s)/2,oy=200+(600-s)/2;
+  x.fillStyle='#0b1f4b';
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(qr.isDark(r,k))x.fillRect(o+k*m,oy+r*m,m,m);
+  x.fillStyle='#f2b705';x.font='bold 46px system-ui,sans-serif';x.fillText('Scan to WhatsApp Us',400,880);
+  x.fillStyle='#fff';x.font='28px system-ui,sans-serif';
+  x.fillText('Book Repair • Doorstep Service • Spare Parts',400,925);
+  x.fillText('WhatsApp: 9330754659 | 9163844451',400,975);
+  const i=document.getElementById('out');i.src=c.toDataURL('image/png');i.hidden=false;
+}catch(e){document.getElementById('err').style.display='block'}
+</script>
+</body>
+</html>
